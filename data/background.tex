@@ -1,0 +1,94 @@
+% =====================================================================
+%  data/background.tex — education and experience
+%  \tr{French}{English} : text depending on the document language
+% =====================================================================
+% ---------------------------------------------------------------------
+%  Each list is called as is in a cvblock:
+%    \Education            degrees
+%    \Experiences          IT jobs
+%    \Experiences[full]    IT jobs + other jobs, by start date
+%    \ExperiencesNonInfo   other jobs only
+%    \ExpBenevole          volunteering
+%  \cvexp{start}{end}{position}{organisation}{place}{details}
+%    dates as YYYY/MM, end left empty = ongoing (counted up to today)
+%    the duration is computed and only shown by the resume style
+%  \cvexp*{...} : the same without the duration (education)
+% ---------------------------------------------------------------------
+\newcommand\Education{%
+  \cvexp*{2025/09}{2028/08}
+    {\tr{École d'ingénieurs en informatique}{Computer Engineering School}}
+    {CESI}{Lyon}{}%
+
+  \cvexp*{2021/09}{2024/07}
+    {\tr{B.U.T. Informatique}{Bachelor in Computer Science}}
+    {IUT2}{Grenoble}{}%
+
+  % \cvexp*{2019/09}{2021/07}
+  %   {\tr%
+  %     {Baccalauréat général (SPC, SVT, Maths) - Mention bien}%
+  %     {High School Diploma -- Scientific track (Physics, Biology, Mathematics), with Honors}%
+  %   }
+  %   {Lycée général Sainte Cécile}{La Côte-Saint-André}{}%
+}
+
+% Other jobs (used by \Experiences[full] and \ExperiencesNonInfo)
+\newcommand\ExpIntermarche{\cvexp{2025/03}{2025/05}
+  {\tr{Préparateur de commandes Drive}{Drive order picker}}
+  {Intermarché}{Saint-Martin-d'Hères}
+  {}}
+
+\newcommand\ExpCarrefour{\cvexp{2021/07}{2021/08}
+  {\tr{Technicien rayon et caisse}{Shelf stocker and cashier}}
+  {Carrefour}{Les Abrets en Dauphiné}
+  {}}
+
+\newcommand\ExperiencesNonInfo{%
+  \ExpIntermarche
+  \ExpCarrefour%
+}
+
+\newcvitem\Experiences{%
+  \cvexp{2025/10}{}
+    {\tr{Apprenti ingénieur informatique}{Apprenticeship in computer engineering}}
+    {INSA}{Lyon}
+    {\begin{itemize}
+      \item \tr{Déploiement et administration d'applications}{Application deployment and administration}
+      \item \tr{Développement d'une application mobile}{Mobile application development}
+    \end{itemize}}
+
+  \ifvariant{full}{\ExpIntermarche}{}
+
+  \cvexp{2024/08}{2025/10}
+    {\tr{Développeur freelance (Web, mobile)}{Freelance developer (Web, mobile)}}
+    {ruets}{Grenoble}
+    {\begin{itemize}
+      \item \tr{Développement et déploiement d'applications}{Development and deployment of applications}
+    \end{itemize}}
+
+  \cvexp{2023/08}{2024/08}
+    {\tr{Alternant en développement informatique}{Apprenticeship in IT development}}
+    {Thales}{Moirans}
+    {\begin{itemize}
+      \item C++, Qt, Oracle \tr{(maintenance d'une application complète)}{(maintenance of a complete application)}
+      \item Python, Tkinter \tr{(création d'interfaces graphiques et de scripts)}{(creation of graphical interfaces and scripts)}
+    \end{itemize}}
+
+  \cvexp{2023/04}{2023/07}
+    {\tr{Stagiaire en développement informatique}{Internship in IT development}}
+    {GipsaLAB}{Grenoble}
+    {\begin{itemize}
+      \item Matlab \& PsychToolBox3
+    \end{itemize}}
+
+  \ifvariant{full}{\ExpCarrefour}{}%
+}
+
+\newcommand\ExpBenevole{%
+  \cvexp{2017/07}{2019/07}
+    {\tr{Bénévole}{Volunteer}}
+    {Pré en Bulles (festival)}{Pont-de-Beauvoisin}
+    {\begin{itemize}
+      \item \tr{Accueil du public}{Welcoming the public}
+      \item \tr{Montage scène, son et lumière}{Stage, sound and lighting setup}
+    \end{itemize}}%
+}

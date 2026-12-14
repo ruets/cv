@@ -1,0 +1,71 @@
+# Builds the CVs (documents/cv/*.tex, not the letters) and publishes the PDFs
+# on GitHub Pages: https://<user>.github.io/<repo>/cv.pdf
+#
+# One-time setup on GitHub:
+#   - Settings > Pages > Source: "GitHub Actions"
+#   - Settings > Secrets and variables > Actions > New repository secret:
+#     CV_IDENTITY_PRIVATE = the whole content of data/identity.private.tex
+#     (without it, the PDFs use the placeholders of data/identity.tex)
+name: Build CVs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"   # monthly rebuild: keeps ongoing durations up to date
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write private contact details
+        env:
+          CV_IDENTITY_PRIVATE: ${{ secrets.CV_IDENTITY_PRIVATE }}
+        run: |
+          if [ -n "$CV_IDENTITY_PRIVATE" ]; then
+            printf '%s\n' "$CV_IDENTITY_PRIVATE" > data/identity.private.tex
+          else
+            echo "::warning::CV_IDENTITY_PRIVATE is not set, placeholders are used"
+          fi
+
+      - name: Build the CVs
+        run: latexmk documents/cv/*.tex
+
+      - name: Prepare the site
+        run: |
+          mkdir -p public
+          cp build/*.pdf public/
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>CV</title><ul>'
+            for f in public/*.pdf; do
+              n=$(basename "$f"); echo "<li><a href=\"$n\">$n</a></li>"
+            done
+            echo '</ul>'
+          } > public/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,34 @@
+% =====================================================================
+%  data/skills.tex — technical and soft skills, languages
+%  \tr{French}{English} : text depending on the document language
+% =====================================================================
+% ---------------------------------------------------------------------
+%  Technical skills: \cvskill{category}{items} (\\ for a line break)
+% ---------------------------------------------------------------------
+\newcommand\Skills{%
+  \cvskill{Frontend}{HTML, CSS (SCSS), Javascript\\Typescript (React, Angular)}
+  \cvskill{Backend}{Typescript (NodeJS, Express)}
+  \cvskill{\tr{Développement Mobile}{Mobile development}}{Dart (Flutter), Java (Android Studio)}
+  \cvskill{\tr{Développement Desktop}{Desktop development}}{Java (JavaFX), C++ (Qt)}
+  \cvskill{\tr{Autres langages}{Other languages}}{Python, Go, C}
+  \cvskill{\tr{Bases de données (SQL, NoSQL)}{Databases (SQL, NoSQL)}}{PostgreSQL, MongoDB}
+  \cvskill{DevOps}{Git, Docker, Bash, Powershell, CI/CD}
+  \cvskill{Infrastructure}{Linux (Debian, Arch), Proxmox}%
+}
+
+% ---------------------------------------------------------------------
+%  Soft skills, languages
+% ---------------------------------------------------------------------
+% \SoftSkills or \SoftSkills[retail] (customer relations instead of curiosity)
+\newcvitem\SoftSkills{%
+  \cvtag{\tr{Rigueur}{Attention to detail}}
+  \cvtag{\tr{Esprit d'équipe}{Team collaboration}}
+  \ifvariant{retail}
+    {\cvtag{\tr{Contact client}{Customer relations}}}
+    {\cvtag{\tr{Curiosité intellectuelle}{Intellectual curiosity}}}%
+}
+
+\newcommand\Langs{%
+  \cvlanguage{\tr{Français}{French}}{\tr{Natif}{Native}}
+  \cvlanguage{\tr{Anglais}{English}}{B2}%
+}

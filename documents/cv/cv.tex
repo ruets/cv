@@ -1,0 +1,46 @@
+% CV "Développeur FullStack" — modern style, French
+\documentclass[modern,fr]{cv}
+
+\cvset{
+  title    = Développeur FullStack,
+  photo    = photo.jpg,
+  contacts = {\cMail\cPhone
+              % \cWeb
+              \cCity\cLicence},
+  summary  = {Actuellement en école d'ingénieur informatique, je suis à la recherche
+              d'une opportunité professionnelle me permettant de mettre en pratique
+              mes compétences techniques tout en contribuant à des projets concrets.},
+}
+
+\begin{document}
+\makecvheader
+\begin{cvlayout}
+
+  \cvsection{Diplômes et Formations}
+    \begin{cvblock}\Education\end{cvblock}
+
+  \cvsection{Expériences professionnelles en informatique}
+    \begin{cvblock}\Experiences\end{cvblock}
+
+  \cvsection{Autres expériences professionnelles}
+    \begin{cvblock}\ExperiencesNonInfo\end{cvblock}
+
+  \cvsection{Centres d'intérêt}
+    \begin{cvblock}\Interests\end{cvblock}
+
+\cvsidebar
+
+  \cvsection{Réseaux et projets}
+    \begin{cvblock}\Socials\end{cvblock}
+
+  \cvsection{Compétences techniques}
+    \begin{cvblock}\Skills\end{cvblock}
+
+  \cvsection{Soft-skills}
+    \begin{cvblock}\SoftSkills\end{cvblock}
+
+  \cvsection{Langues}
+    \begin{cvblock}\Langs\end{cvblock}
+
+\end{cvlayout}
+\end{document}

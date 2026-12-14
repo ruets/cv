@@ -1,0 +1,79 @@
+% =====================================================================
+%  "minimal" style: grey column on the left, name + photo box,
+%  timeline on the right. Fonts: Raleway + Noto Sans.
+% =====================================================================
+
+
+\RequirePackage[a4paper, left=9.5mm, right=10mm, top=55.5mm, bottom=6mm]{geometry}
+\color{cvtext}
+\AtBeginDocument{\fontsize{8.9pt}{12.2pt}\selectfont\raggedright}
+\setlength\cviconwidth{6.7mm}
+
+\cvset{photowidth=22.6mm}
+
+% --- Header: grey column + name box ---------------------------------
+\newcommand\makecvheader{%
+  \AddToShipoutPictureBG*{%
+    \AtPageLowerLeft{\color{cvside}\rule{71.5mm}{\paperheight}}%
+    \AtPageUpperLeft{\put(\strip@pt\dimexpr42mm\relax,-\strip@pt\dimexpr47.7mm\relax){%
+      \begin{tikzpicture}[x=1mm,y=1mm]
+        \draw[fill=white, line width=0.8pt] (0,0) rectangle (125.7,33.1);
+        \ifcv@photo\ifdefempty{\cv@photofile}{}{%
+          \node[anchor=north west, inner sep=0pt] at (5.3,28)
+            {\includegraphics[width=\cv@photowidth]{\cv@photofile}};}\fi
+        \node[text=cvname] at (74,16.55)
+          {\cvnamefont\fontsize{10.5pt}{12pt}\selectfont \cv@firstname\ \cv@lastname};
+        \ifdefempty{\cv@title}{}{%
+          \node[text=cvgray] at (74,10.5) {\fontsize{8.5pt}{10pt}\selectfont\cv@title};}
+      \end{tikzpicture}}}%
+  }%
+  \gdef\cv@intro{%
+    \ifdefempty{\cv@contacts}{}{%
+      {\vspace*{1.8mm}\setlength\baselineskip{5.3mm}\cv@contacts}}}%
+}
+\let\cv@intro\relax
+
+% --- Layout: side column on the left, main column on the right -----
+\newif\ifcv@side
+\newenvironment{cvlayout}{%
+  \columnratio{0.304}\setlength\columnsep{19.4mm}%
+  \begin{paracol}{2}\cv@intro\switchcolumn\cv@sidefalse
+}{\end{paracol}}
+\newcommand\cvsidebar{\switchcolumn\cv@sidetrue}
+
+% --- Headings -------------------------------------------------------
+\newcommand\cvsection[1]{%
+  \par\addvspace{\ifcv@side 11.5mm\else 9.6mm\fi}%
+  {\cvnamefont\fontsize{11pt}{13pt}\selectfont #1\par}%
+  \nobreak\vspace{1.2mm}\nobreak
+  {\color{cvtext}\hrule height 0.6pt}%
+  \nobreak\vspace{3.6mm}\nobreak}
+
+% A block = one continuous timeline (vertical line on the left)
+\newtcolorbox{cvblock}[1][]{blank, enhanced, breakable=false,
+  before skip=0pt, after skip=0pt, before upper=\raggedright, #1}
+
+% --- Timeline entry -------------------------------------------------
+\newtcolorbox{cv@tl}{blank, enhanced, breakable=false,
+  left=6.7mm, bottom=2.5mm, before upper=\raggedright,
+  borderline west={0.6pt}{1.45mm}{cvtext},
+  overlay={\fill[cvtext] ([xshift=1.65mm,yshift=-1.25mm]frame.north west) circle (0.9mm);}}
+\newcommand\cventry[6][]{%
+  \begin{cv@tl}%
+    {\bfseries #2}\par
+    \vspace{0.8mm}%
+    {\color{cvgray}#3}\ifstrempty{#4}{}{ \mbox{#4\ifstrempty{#5}{}{, #5}}}\par
+    \ifstrempty{#6}{}{\vspace{0.4mm}#6\par}%
+  \end{cv@tl}}
+
+% --- Side column ----------------------------------------------------
+\newcommand\cvskill[2]{{\bfseries #1}\par #2\par\vspace{2.4mm}}
+\newcommand\cvtag[1]{{\bfseries #1}\par\vspace{2.8mm}}
+\newcommand\cvlanguage[2]{{\bfseries #1}\par #2\par\vspace{2.4mm}}
+\newcommand\cvsocial[3][]{%
+  \makebox[5.5mm][l]{#2}\ifstrempty{#1}{#3}{\href{#1}{#3}}\par\vspace{1.5mm}}
+\newcommand\cvinterest[2]{{\bfseries #1}\par
+  \begin{itemize}#2\end{itemize}\vspace{2mm}}
+\renewcommand\cv@bullet{\scalebox{1.2}{\textbullet}}
+\setlist[itemize]{leftmargin=5.6mm, labelsep=1.6mm, topsep=0.4mm, itemsep=0pt, parsep=0pt, label=\cv@bullet}
+

@@ -1,0 +1,19 @@
+% =====================================================================
+%  Letter, "modern" style: same banner and contact details as the CV,
+%  text in a white card.
+% =====================================================================
+\input{styles/modern/cv.tex}
+\cvset{contactcols=3}
+
+\newenvironment{letter}{%
+  \makecvheader
+  \cv@intro
+  \vspace{5mm}%
+  \begin{tcolorbox}[enhanced, breakable, frame hidden, sharp corners,
+      colback=white, boxrule=0pt, boxsep=0pt,
+      left=12mm, right=12mm, top=12mm, bottom=12mm,
+      before skip=0pt, after skip=0pt, fontupper=\color{cvtext}\fontsize{10pt}{13.6pt}\selectfont]
+  \cv@letterhead
+}{%
+  \cv@letterfoot
+  \end{tcolorbox}}

@@ -1,0 +1,69 @@
+% =====================================================================
+%  "resume" style: white background, one column, uppercase headings
+%  with a rule, organisations in blue. Font: Source Sans 3.
+% =====================================================================
+
+
+\RequirePackage[a4paper, left=11.75mm, right=11.8mm, top=6.4mm, bottom=6mm]{geometry}
+\color{cvtext}
+\AtBeginDocument{\fontsize{9pt}{11.6pt}\selectfont\raggedright}
+\setlength\columnsep{10mm}
+
+% --- Header ---------------------------------------------------------
+\newcommand\makecvheader{%
+  \begin{minipage}[t]{81.25mm}
+    \vspace{0pt}%
+    \vspace*{2mm}{\fontsize{16pt}{18pt}\selectfont \cv@firstname\ \cv@lastname\par}
+    \vspace{2.2mm}{\fontsize{12.5pt}{14pt}\selectfont\bfseries \cv@title\par}
+  \end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-81.25mm\relax}
+    \vspace{0pt}\vspace*{-1.3mm}%
+    \ifdefempty{\cv@contacts}{}{%
+      \setlength\columnsep{0pt}%
+      {\fontsize{9pt}{6.4mm}\selectfont
+       \begin{multicols}{\cv@contactcols}\raggedcolumns\cv@contacts\end{multicols}}}%
+  \end{minipage}\par
+  \ifdefempty{\cv@summary}{}{\vspace{4.6mm}\cv@summary\par}%
+}
+
+% --- Layout: one column, then a row of 3 columns --------------------
+\newif\ifcv@side
+\newcount\cv@sidecount
+\newenvironment{cvlayout}{}{\ifcv@side\ifnum\cv@sidecount>0 \end{minipage}\fi\fi\par}
+\newcommand\cvsidebar{\par\addvspace{6.5mm}\cv@sidetrue\cv@sidecount=0 \noindent}
+
+% --- Headings -------------------------------------------------------
+\newcommand\cvsection[1]{%
+  \ifcv@side
+    \ifnum\cv@sidecount>0 \end{minipage}\hspace{10mm}\fi
+    \global\advance\cv@sidecount by 1
+    \begin{minipage}[t]{\dimexpr(\linewidth-20mm)/3\relax}\raggedright
+  \else
+    \par\addvspace{6.6mm}%
+  \fi
+  {\fontsize{10.5pt}{12pt}\selectfont\bfseries
+   \addfontfeature{LetterSpace=9}\MakeUppercase{#1}}%
+  \hspace{4mm}{\color{cvrule}\leaders\hbox{\rule[0.32em]{1pt}{0.6pt}}\hfill}%
+  \ifcv@side\else\hspace*{-0.2mm}\fi\par
+  \nobreak\vspace{2.4mm}\nobreak}
+\newenvironment{cvblock}[1][]{}{}
+
+% --- Entries --------------------------------------------------------
+\newcommand\cventry[6][]{%
+  \par\noindent\makebox[\linewidth][s]{#2\hfill #3\ifstrempty{#1}{}{ \textbf{(#1)}}\hspace*{3mm}}\par
+  \ifstrempty{#4}{}{{\color{cvaccent}\textbf{#4}\ifstrempty{#5}{}{\textbf{,} #5}}\par}%
+  \ifstrempty{#6}{}{#6\par}%
+  \vspace{0.9mm}}
+\setlist[itemize]{leftmargin=3.8mm, labelsep=2mm, topsep=0.3mm, itemsep=0pt, parsep=0pt, label=\cv@bullet}
+\renewcommand\cv@bullet{\scalebox{1.1}{\textbullet}}
+
+% --- Skills, languages, social networks -----------------------------
+\newcommand\cvskill[2]{{\bfseries #1}\par #2\par\vspace{2.3mm}}
+\newcommand\cvtag[1]{{\bfseries #1}\par\vspace{2.6mm}}
+\newcommand\cvlanguage[2]{{\bfseries #1}\par #2\par\vspace{2.4mm}}
+\newcommand\cvsocial[3][]{%
+  \makebox[6mm][l]{\fontsize{12pt}{12pt}\selectfont #2}%
+  \ifstrempty{#1}{#3}{\href{#1}{#3}}\par\vspace{3mm}}
+\newcommand\cvinterest[2]{{\bfseries #1}\par
+  \begin{itemize}#2\end{itemize}\vspace{2mm}}
+

@@ -1,0 +1,14 @@
+% =====================================================================
+%  Letter, "minimal" style: grey column with contact details,
+%  name box at the top, text on the right.
+% =====================================================================
+\input{styles/minimal/cv.tex}
+
+\newenvironment{letter}{%
+  \makecvheader
+  \begin{cvlayout}
+  \fontsize{9.6pt}{13.4pt}\selectfont
+  \cv@letterhead
+}{%
+  \cv@letterfoot
+  \end{cvlayout}}

@@ -1,0 +1,54 @@
+% Resume "Engineering student" — resume style, English
+\documentclass[resume,en]{cv}
+
+\cvset{
+  title    = Computer Science engineering student,
+  contacts = {\cMail\cCity\cPhone
+              % \cWeb
+              },
+  summary  = {4th-year engineering student at CESI (CTI-accredited) under an
+              apprenticeship contract at INSA Lyon, where I develop and deploy
+              applications. Passionate about software architecture, distributed
+              systems and infrastructure, which I explore through my personal
+              homelab.},
+}
+
+\begin{document}
+\makecvheader
+\begin{cvlayout}
+
+  \cvsection{Professional experiences}
+    \begin{cvblock}\Experiences\end{cvblock}
+
+  \cvsection{Personal projects}
+    \begin{cvblock}
+      \cvexp*{2024}{}{Homelab}{}{}
+        {\begin{itemize}
+          \item Proxmox virtualisation (LXC containers), Docker Compose
+          \item Self-hosted services, networking and security
+        \end{itemize}}
+    \end{cvblock}
+
+  \cvsection{Education}
+    \begin{cvblock}\Education\end{cvblock}
+
+  \cvsection{Technical skills}
+    \begin{cvblock}
+      \begin{multicols}{2}\raggedcolumns
+        \Skills
+      \end{multicols}
+    \end{cvblock}
+
+\cvsidebar
+
+  \cvsection{Soft-skills}
+    \begin{cvblock}\SoftSkills\end{cvblock}
+
+  \cvsection{Languages}
+    \begin{cvblock}\Langs\end{cvblock}
+
+  \cvsection{Social networks}
+    \begin{cvblock}\Socials\end{cvblock}
+
+\end{cvlayout}
+\end{document}

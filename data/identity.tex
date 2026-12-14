@@ -1,0 +1,52 @@
+% =====================================================================
+%  data/identity.tex — identity, contact details, social networks, interests
+%  \tr{French}{English} : text depending on the document language
+% =====================================================================
+% ---------------------------------------------------------------------
+%  Identity (default values, can be overridden in each document)
+% ---------------------------------------------------------------------
+\cvset{
+  firstname = Sébastien,
+  lastname  = Ruet,
+}
+% Email, phone, city and website: placeholders here, real values in data/identity.private.tex
+% (not versioned), loaded below if it exists
+\newcommand\Email{prenom.nom@example.com}
+\newcommand\Phone{\tr{06 00 00 00 00}{+33 6 00 00 00 00}}
+\newcommand\Website{example.com}
+\newcommand\City{\tr{Ville}{City}}
+\newcommand\Licence{\tr{Permis B}{Driving licence (B)}}
+\InputIfFileExists{data/identity.private.tex}{}{}
+
+% Ready-made contact lines
+\newcommand\cMail{\contact[mailto:\Email]{\icMail}{\Email}}
+\newcommand\cPhone{\contact{\icPhone}{\Phone}}
+\newcommand\cWeb{\contact[https://\Website]{\icWeb}{\Website}}
+\newcommand\cLicence{\contact{\icLicence}{\Licence}}
+\newcommand\cCity{\contact{\icHome}{\City}}
+
+% Social networks (\Socials in a cvblock)
+\newcommand\Socials{%
+  \cvsocial[https://github.com/ruets]{\icGithub}{@ruets}
+  \cvsocial[https://www.linkedin.com/in/sebastien-ruet]{\icLinkedin}{@sebastien-ruet}%
+}
+
+% Interests (\Interests)
+\newcommand\Interests{%
+  \cvinterest{Sport}{%
+    \item \tr{Aïkido (2e Kyu)}{Aikido (2nd Kyu)}
+    \item \tr{Course à pied (vice-champion départemental 2019)}{Running (county runner-up 2019)}}%
+
+  \cvinterest{\tr{Loisirs}{Hobbies}}{%
+  \item \tr{Lecture (romans et mangas), photo, vidéo, jeux de rôles}%
+       {Reading (novels and manga), photography, video, role-playing games}}%
+
+  % \cvinterest{\tr{Jeux vidéo}{Video games}}{%
+  % \item \textbf{Counter-Strike}, \textbf{Valorant}, \textbf{League of Legends} :
+  %   \tr{travail d'équipe, prise de décision rapide, vision d'ensemble}%
+  %      {teamwork, quick decision-making, big-picture thinking}
+  % \item \textbf{Minecraft} :
+  %   \tr{programmation de mods et modpacks}{programming mods and modpacks}
+  % \item \textbf{\tr{Jeux de stratégie :}{Strategy games :}}
+  %   \tr{analyse, planification, stratégie}{analysis, planning, strategy}}%
+}

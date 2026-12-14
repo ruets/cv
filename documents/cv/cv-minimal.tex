@@ -1,0 +1,32 @@
+% CV for non-engineering jobs (retail, warehouse, events) — minimal style, French
+\documentclass[minimal,fr]{cv}
+
+\cvset{
+  photo    = photo.jpg,
+  contacts = {\cMail\cCity\contact{\icPhoneSq}{\Phone}\cLicence},
+}
+
+\begin{document}
+\makecvheader
+\begin{cvlayout}
+
+  \vspace*{-11mm}
+  \cvsection{Expériences professionnelles}
+    \begin{cvblock}\Experiences[full]\end{cvblock}
+
+  \cvsection{Diplômes et Formations}
+    \begin{cvblock}\Education\end{cvblock}
+
+  \cvsection{Centres d'intérêt}
+    \Interests
+
+\cvsidebar
+
+  \cvsection{Compétences}
+    \SoftSkills[retail]
+
+  \cvsection{Langues}
+    \Langs
+
+\end{cvlayout}
+\end{document}

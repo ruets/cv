@@ -1,0 +1,15 @@
+# Generated files: PDFs are built by CI and published on GitHub Pages
+build/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.xdv
+*.out
+
+# Private documents (actual applications...): any file under documents/
+# whose name contains "private" is never versioned
+documents/**/*private*
+
+# Real contact details (overrides the placeholders of data/identity.tex)
+data/identity.private.tex

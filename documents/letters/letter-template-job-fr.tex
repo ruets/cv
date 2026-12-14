@@ -1,0 +1,28 @@
+% Letter template — non-engineering jobs (minimal style, French)
+% Matches documents/cv/cv-minimal.tex. Replace the "quoted" placeholders.
+\documentclass[minimal,fr,photo]{coverletter}
+
+\cvset{
+  photo     = photo.jpg,
+  contacts  = {\cMail\cCity\contact{\icPhoneSq}{\Phone}\cLicence},
+  recipient = {"Nom du magasin"\\
+               "Adresse"\\
+               "Code postal Ville"},
+  place     = Bourgoin-Jallieu,
+  subject   = Candidature pour un poste de "intitulé" "période",
+}
+
+\begin{document}
+\begin{letter}
+
+"Le poste et la période : saisonnier, week-ends, vacances."
+
+"Votre expérience utile : préparation de commandes, mise en
+rayon et caisse, accueil du public."
+
+"Vos qualités pour ce poste : rigueur, esprit d'équipe, contact client."
+
+"Conclusion : votre disponibilité et la proposition d'un entretien."
+
+\end{letter}
+\end{document}

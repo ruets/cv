@@ -1,0 +1,34 @@
+% Letter template — engineering/developer positions (modern style, French)
+% Matches documents/cv/cv.tex. Replace the « quoted » placeholders.
+\documentclass[modern,fr]{coverletter}   % add the "photo" option to show the photo
+
+\cvset{
+  title     = Développeur FullStack,
+  contacts  = {\cMail\cPhone
+               % \cWeb  % ruets.fr, put back once the site is online
+               \cCity\cLicence},
+  recipient = {« Nom de l'entreprise »\\
+               « À l'attention de Prénom Nom »\\
+               « Adresse »\\
+               « Code postal Ville »},
+  place     = Bourgoin-Jallieu,
+  subject   = Candidature au poste de « intitulé du poste »,
+  reference = « référence de l'offre »,
+}
+
+\begin{document}
+\begin{letter}
+
+« Accroche : le poste visé, comment vous avez connu l'offre, et en une phrase
+pourquoi cette entreprise. »
+
+« Ce que vous apportez : votre parcours et une ou deux réalisations concrètes,
+en lien avec les besoins de l'offre. »
+
+« Pourquoi eux : ce qui vous attire dans l'entreprise, ses projets, son équipe
+ou sa technique, et ce que vous souhaitez y apprendre. »
+
+« Conclusion : votre disponibilité et la proposition d'un entretien. »
+
+\end{letter}
+\end{document}

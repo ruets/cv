@@ -1,0 +1,14 @@
+% =====================================================================
+%  Letter, "resume" style: same header as the CV, then a rule.
+% =====================================================================
+\input{styles/resume/cv.tex}
+
+\newenvironment{letter}{%
+  \makecvheader
+  \vspace{5mm}{\color{cvrule}\hrule height 0.6pt}\vspace{10mm}%
+  \fontsize{10.5pt}{14.5pt}\selectfont
+  \list{}{\leftmargin=8mm\rightmargin=8mm\topsep=0pt}\item\relax
+  \cv@letterhead
+}{%
+  \cv@letterfoot
+  \endlist}

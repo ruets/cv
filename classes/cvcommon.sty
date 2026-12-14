@@ -1,0 +1,181 @@
+% =====================================================================
+%  cvcommon.sty — shared core of the cv and coverletter classes
+%  (language, variables, icons, contact details). Loaded by the classes.
+%  All paths are relative to the project root.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvcommon}[2026/12/02]
+
+\RequirePackage{iftex}
+\ifPDFTeX\PackageError{cvcommon}{Compiler avec XeLaTeX ou LuaLaTeX}{}\fi
+\RequirePackage{fontspec}
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{multicol}
+\RequirePackage{paracol}
+\RequirePackage{eso-pic}
+\RequirePackage{pgfkeys}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{babel}
+\ifdefstring{\cv@lang}{fr}
+  {\babelprovide[import,main]{french}}
+  {\babelprovide[import,main]{british}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\raggedbottom
+\setlength\columnseprule{0pt}
+
+% Project folders
+\newcommand\cv@fonts{assets/fonts/}
+\graphicspath{{assets/photos/}}
+
+% ---------------------------------------------------------------------
+%  Language: \tr{French text}{English text}
+% ---------------------------------------------------------------------
+\newcommand\tr[2]{\ifdefstring{\cv@lang}{fr}{#1}{#2}}
+
+% Entry variants (none used for now): a block declared with
+%   \newcvitem\ExpX{... \ifvariant{short}{text if [short]}{default text} ...}
+% is called as \ExpX or \ExpX[short]
+\newcommand\cv@variant{}
+\newcommand\ifvariant[3]{\ifdefstring{\cv@variant}{#1}{#2}{#3}}
+\newcommand\newcvitem[2]{%
+  \newcommand#1[1][]{\begingroup\renewcommand\cv@variant{##1}#2\endgroup}}
+
+% ---------------------------------------------------------------------
+%  Periods: \cvperiod{start}{end} with dates as YYYY/MM, or YYYY alone
+%  (end left empty = ongoing, counted up to today). Then:
+%    \cvdates    : "D'août 2023 à août 2024" / "From Aug. 2023 to Aug. 2024"
+%                  ("Depuis 2024" / "Since 2024" for a year alone)
+%    \cvduration : "1 an 2 mois" / "1 year 2 months"
+%  Month precision: a period includes its first and last months
+%  (2025/03 to 2025/05 = 3 months); an ongoing one counts the months
+%  elapsed so far (2025/10 to Dec. 2026 = 14 months).
+% ---------------------------------------------------------------------
+\def\cv@frmonth#1{\ifcase#1\or janv.\or févr.\or mars\or avr.\or mai\or juin%
+  \or juil.\or août\or sept.\or oct.\or nov.\or déc.\fi}
+\def\cv@enmonth#1{\ifcase#1\or Jan.\or Feb.\or Mar.\or Apr.\or May\or June%
+  \or July\or Aug.\or Sept.\or Oct.\or Nov.\or Dec.\fi}
+% "De" or "D'" before the month (avr., août, oct.); month 0 = year alone
+\def\cv@frfrom#1{\ifcase#1De\space\or De\space\or De\space\or De\space\or D'\or
+  De\space\or De\space\or De\space\or D'\or De\space\or D'\or De\space\or De\space\fi}
+% <month count><year count> -> "juil. 2021", or "2021" when the month is 0
+\def\cv@frdate#1#2{\ifnum#1>0 \cv@frmonth#1\space\fi\the#2}
+\def\cv@endate#1#2{\ifnum#1>0 \cv@enmonth#1\space\fi\the#2}
+% \cv@parse{YYYY/MM or YYYY}<year count><month count, 0 if none>
+\def\cv@parse#1#2#3{\cv@parse@i#1//\@nil#2#3}
+\def\cv@parse@i#1/#2/#3\@nil#4#5{#4=#1\relax
+  \ifx\relax#2\relax #5=0 \else #5=#2\relax\fi}
+\newcount\cv@ya \newcount\cv@ma \newcount\cv@yb \newcount\cv@mb
+\newcount\cv@n  \newcount\cv@yy \newcount\cv@mm
+\newcommand\cvperiod[2]{%
+  \cv@parse{#1}\cv@ya\cv@ma
+  \ifstrempty{#2}
+   {\tr{\edef\cvdates{Depuis \cv@frdate\cv@ma\cv@ya}}
+       {\edef\cvdates{Since \cv@endate\cv@ma\cv@ya}}%
+    \ifnum\cv@ma=0 \cv@ma=1 \fi
+    \cv@n=\numexpr(\year*12+\month)-(\cv@ya*12+\cv@ma)\relax}
+   {\cv@parse{#2}\cv@yb\cv@mb
+    \ifnum\numexpr\cv@ya*12+\cv@ma=\numexpr\cv@yb*12+\cv@mb\relax
+      \tr{\edef\cvdates{En \cv@frdate\cv@ma\cv@ya}}
+         {\edef\cvdates{\cv@endate\cv@ma\cv@ya}}%
+    \else
+      \tr{\edef\cvdates{\cv@frfrom\cv@ma\cv@frdate\cv@ma\cv@ya\space
+            à \cv@frdate\cv@mb\cv@yb}}
+         {\edef\cvdates{From \cv@endate\cv@ma\cv@ya\space
+            to \cv@endate\cv@mb\cv@yb}}%
+    \fi
+    % a year alone runs from January to December
+    \ifnum\cv@ma=0 \cv@ma=1 \fi
+    \ifnum\cv@mb=0 \cv@mb=12 \fi
+    \cv@n=\numexpr(\cv@yb*12+\cv@mb)-(\cv@ya*12+\cv@ma)+1\relax}%
+  \cv@yy=\numexpr\cv@n/12\relax
+  \ifnum\numexpr\cv@yy*12\relax>\cv@n \advance\cv@yy -1 \fi
+  \cv@mm=\numexpr\cv@n-\cv@yy*12\relax
+  \tr{\edef\cvduration{%
+        \ifnum\cv@yy>0 \the\cv@yy\space an\ifnum\cv@yy>1 s\fi
+          \ifnum\cv@mm>0 \space\fi\fi
+        \ifnum\cv@mm>0 \the\cv@mm\space mois\fi}}
+     {\edef\cvduration{%
+        \ifnum\cv@yy>0 \the\cv@yy\space year\ifnum\cv@yy>1 s\fi
+          \ifnum\cv@mm>0 \space\fi\fi
+        \ifnum\cv@mm>0 \the\cv@mm\space month\ifnum\cv@mm>1 s\fi\fi}}}
+
+% Entry with a computed period:
+%   \cvexp{start}{end}{position}{organisation}{place}{details}
+%     = \cvperiod{start}{end} + \cventry[\cvduration]{position}{\cvdates}{...}
+%   \cvexp*{...} : same, without the duration (education, projects)
+\newcommand\cvexp{\@ifstar{\cv@exp{}}{\cv@exp{\cvduration}}}
+\newcommand\cv@exp[7]{\begingroup
+  \cvperiod{#2}{#3}\cventry[#1]{#4}{\cvdates}{#5}{#6}{#7}\endgroup}
+
+% ---------------------------------------------------------------------
+%  Variables: \cvset{key=value, ...}
+% ---------------------------------------------------------------------
+\pgfkeys{/cv/.is family, /cv,
+  firstname/.store in   = \cv@firstname,
+  lastname/.store in    = \cv@lastname,
+  title/.store in       = \cv@title,
+  summary/.store in     = \cv@summary,
+  photo/.store in       = \cv@photofile,
+  photowidth/.store in  = \cv@photowidth,
+  contacts/.store in    = \cv@contacts,
+  contactcols/.store in = \cv@contactcols,
+  sidebarskip/.store in = \cv@sideskip,
+  % cover letter
+  recipient/.store in   = \cv@recipient,
+  place/.store in       = \cv@place,
+  date/.store in        = \cv@date,
+  subject/.store in     = \cv@subject,
+  reference/.store in   = \cv@reference,
+  opening/.store in     = \cv@opening,
+  closing/.store in     = \cv@closing,
+  signature/.store in   = \cv@signature,
+}
+\newcommand\cvset[1]{\pgfkeys{/cv,#1}}
+\cvset{firstname={}, lastname={}, title={}, summary={},
+       photo=photo.jpg, photowidth=33mm,
+       contacts={}, contactcols=2, sidebarskip=auto,
+       recipient={}, place={}, date=\today, subject={}, reference={},
+       opening={}, closing={}, signature={}}
+\newif\ifcv@photo \cv@phototrue
+
+% Contact line: \contact{icon}{text} or \contact[link]{icon}{text}
+\newlength\cviconwidth \setlength\cviconwidth{1.35em}
+\newcommand\cv@iconcolor{}
+\newcommand\contact[3][]{%
+  \mbox{\makebox[\cviconwidth][l]{\cv@iconcolor#2}%
+  \ifstrempty{#1}{#3}{\href{#1}{#3}}}\par}
+
+% ---------------------------------------------------------------------
+%  Icons (Font Awesome 5)
+% ---------------------------------------------------------------------
+\newfontfamily\FAsolid{fa-solid-900.ttf}[Path=\cv@fonts]
+\newfontfamily\FAregular{fa-regular-400.ttf}[Path=\cv@fonts]
+\newfontfamily\FAbrands{fa-brands-400.ttf}[Path=\cv@fonts]
+% contact details
+\newcommand\icMail{{\FAregular\symbol{"F0E0}}}
+\newcommand\icPhone{{\FAsolid\symbol{"F3CD}}}
+\newcommand\icPhoneSq{{\FAsolid\symbol{"F098}}}
+\newcommand\icHome{{\FAsolid\symbol{"F015}}}
+\newcommand\icLicence{{\FAregular\symbol{"F2C2}}}
+\newcommand\icWeb{{\FAsolid\symbol{"F0C1}}}
+% social networks
+\newcommand\icGithub{{\FAbrands\symbol{"F09B}}}
+\newcommand\icLinkedin{{\FAbrands\symbol{"F08C}}}
+
+% Compact bullet lists
+\newcommand\cv@bullet{\textbullet}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0pt, topsep=1pt, parsep=0pt,
+  label=\cv@bullet}
+
+% Loads a file of the current style: \cv@usestyle{cv} -> styles/<style>/cv.tex
+\newcommand\cv@usestyle[1]{\input{styles/\cv@style/#1.tex}}
+
+\AtBeginDocument{\ifcv@photo\else\cvset{photo={}}\fi}
+\endinput

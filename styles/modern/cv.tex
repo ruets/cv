@@ -1,0 +1,97 @@
+% =====================================================================
+%  "modern" style: dark banner, photo on the right, white cards,
+%  timeline. Font: Roboto.
+% =====================================================================
+
+
+\RequirePackage[a4paper, left=9.5mm, right=9.5mm, top=33mm, bottom=2mm]{geometry}
+\pagecolor{cvbg}
+\color{cvtext}
+\AtBeginDocument{\fontsize{9.1pt}{11.7pt}\selectfont\raggedright}
+
+\pgfkeys{/cv, bandheight/.store in=\cv@band}
+\cvset{photowidth=33mm, bandheight=28mm}
+
+% --- Header ---------------------------------------------------------
+\newcommand\makecvheader{%
+  \AddToShipoutPictureBG*{%
+    \AtPageUpperLeft{\put(0,-\strip@pt\dimexpr\cv@band\relax){%
+      \color{cvdark}\rule{\paperwidth}{\cv@band}}}%
+    \AtPageUpperLeft{\put(\strip@pt\dimexpr 9.5mm\relax,
+        -\strip@pt\dimexpr 18.3mm\relax){%
+      \makebox[0pt][l]{\color{white}\fontsize{10pt}{12pt}\bfseries
+        \cv@firstname\ \MakeUppercase{\cv@lastname}}}}%
+    \AtPageUpperLeft{\put(\strip@pt\dimexpr 9.5mm\relax,
+        -\strip@pt\dimexpr 26.1mm\relax){%
+      \makebox[0pt][l]{\color{white}\fontsize{16pt}{18pt}\bfseries\cv@title}}}%
+    \ifcv@photo\ifdefempty{\cv@photofile}{}{%
+      \AtPageUpperLeft{\put(\strip@pt\dimexpr 167.8mm-0.5\dimexpr\cv@photowidth\relax\relax,
+          -\strip@pt\dimexpr 8.9mm\relax){%
+        \makebox[0pt][l]{\raisebox{-\height}{%
+          \includegraphics[width=\cv@photowidth]{\cv@photofile}}}}}}\fi
+  }%
+  % contact details and summary: top of the main column
+  \gdef\cv@intro{%
+    \ifdefempty{\cv@contacts}{}{%
+      {\setlength\baselineskip{6.8mm}%
+       \begin{multicols}{\cv@contactcols}\raggedcolumns\cv@contacts\end{multicols}}%
+      \vspace{-1mm}}%
+    \ifdefempty{\cv@summary}{}{{\fontsize{9.1pt}{12.2pt}\selectfont\cv@summary\par}}%
+  }%
+}
+\let\cv@intro\relax
+
+% --- Layout: main column + side column -----------------------------
+\newlength\cv@sideskiplen
+\newenvironment{cvlayout}{%
+  \columnratio{0.645}\setlength\columnsep{9.6mm}%
+  \begin{paracol}{2}\cv@intro
+}{\end{paracol}}
+\newcommand\cvsidebar{%
+  \switchcolumn
+  \ifdefstring{\cv@sideskip}{auto}
+    {\ifcv@photo\ifdefempty{\cv@photofile}{}{%
+       \sbox0{\includegraphics[width=\cv@photowidth]{\cv@photofile}}\setlength\cv@sideskiplen{\ht0}%
+       \vspace*{\dimexpr\cv@sideskiplen-28.4mm\relax}}\fi}
+    {\vspace*{\cv@sideskip}}%
+}
+
+% --- Headings and cards ---------------------------------------------
+\newcommand\cvsection[1]{%
+  \par\addvspace{5.5mm}%
+  {\color{cvdark}\fontsize{12.5pt}{14pt}\bfseries #1\par}%
+  \nobreak\vspace{2.4mm}\nobreak}
+\newtcolorbox{cvblock}[1][]{enhanced, frame hidden, sharp corners,
+  colback=white, boxrule=0pt, boxsep=0pt,
+  left=3.8mm, right=3.8mm, top=4mm, bottom=1.6mm,
+  enlarge left by=3.8mm, width=\linewidth-3.8mm, before skip=0pt, after skip=0pt,
+  fontupper=\color{cvtext}, before upper=\raggedright, #1}
+
+% --- Timeline entry -------------------------------------------------
+\newtcolorbox{cv@tl}{blank, enhanced, breakable=false,
+  left=5.7mm, bottom=1.6mm, before upper=\raggedright,
+  borderline west={0.7pt}{1.9mm}{cvtext},
+  overlay={\fill[cvtext] ([xshift=2.25mm,yshift=-1.3mm]frame.north west) circle (0.95mm);}}
+\newcommand\cventry[6][]{%
+  \begin{cv@tl}%
+    {\cvmedium\bfseries #2}\par
+    \vspace{0.6mm}%
+    {\color{cvgray}#3}\ifstrempty{#4}{}{ \mbox{#4\ifstrempty{#5}{}{, #5}}}\par
+    \ifstrempty{#6}{}{\vspace{0.6mm}#6\par}%
+  \end{cv@tl}}
+
+% --- Side column ----------------------------------------------------
+\newcommand\cvskill[2]{%
+  {\bfseries #1}\par #2\par\vspace{2.6mm}}
+\newcommand\cvtag[1]{{\bfseries #1}\par\vspace{2.9mm}}
+\newcommand\cvlanguage[2]{{\bfseries #1}\par #2\par\vspace{2.6mm}}
+\newcommand\cvsocial[3][]{%
+  \makebox[6mm][l]{\fontsize{11pt}{11pt}\selectfont #2}%
+  \ifstrempty{#1}{#3}{\href{#1}{#3}}\par\vspace{3mm}}
+\newcommand\cvinterest[2]{{\bfseries #1}\par
+  \begin{itemize}[leftmargin=5.3mm, topsep=0.4mm]#2\end{itemize}\vspace{1.6mm}}
+\newcommand\cvlabel[1]{#1\par}
+
+
+\renewcommand\cv@bullet{\scalebox{1.4}{\textbullet}}
+
