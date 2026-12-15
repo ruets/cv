@@ -9,6 +9,7 @@
 %    \Experiences[full]    IT jobs + other jobs, by start date
 %    \ExperiencesNonInfo   other jobs only
 %    \ExpBenevole          volunteering
+%    \Projects             personal projects
 %  \cvexp{start}{end}{position}{organisation}{place}{details}
 %    dates as YYYY/MM, end left empty = ongoing (counted up to today)
 %    the duration is computed and only shown by the resume style
@@ -90,5 +91,13 @@
     {\begin{itemize}
       \item \tr{Accueil du public}{Welcoming the public}
       \item \tr{Montage scène, son et lumière}{Stage, sound and lighting setup}
+    \end{itemize}}%
+}
+
+\newcommand\Projects{%
+  \cvexp*{2024}{}{Homelab}{}{}
+    {\begin{itemize}
+      \item \tr{Virtualisation Proxmox (conteneurs LXC), Docker Compose}{Proxmox virtualisation (LXC containers), Docker Compose}
+      \item \tr{Services auto-hébergés, réseau et sécurité}{Self-hosted services, networking and security}
     \end{itemize}}%
 }
