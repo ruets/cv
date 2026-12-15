@@ -17,11 +17,11 @@
 % ---------------------------------------------------------------------
 \newcommand\Education{%
   \cvexp*{2025/09}{2028/08}
-    {\tr{École d'ingénieurs en informatique}{Computer Engineering School}}
+    {\tr{Diplôme d'ingénieur en informatique}{Engineering degree in Computer Science (CTI-accredited)}}
     {CESI}{Lyon}{}%
 
   \cvexp*{2021/09}{2024/07}
-    {\tr{B.U.T. Informatique}{Bachelor in Computer Science}}
+    {\tr{B.U.T. Informatique}{Bachelor in Computer Science (BUT Informatique)}}
     {IUT2}{Grenoble}{}%
 
   % \cvexp*{2019/09}{2021/07}
@@ -50,35 +50,42 @@
 
 \newcvitem\Experiences{%
   \cvexp{2025/10}{}
-    {\tr{Apprenti ingénieur informatique}{Apprenticeship in computer engineering}}
+    {\tr{Apprenti ingénieur informatique}{Computer Engineering Apprentice}}
     {INSA}{Lyon}
     {\begin{itemize}
-      \item \tr{Déploiement et administration d'applications}{Application deployment and administration}
-      \item \tr{Développement d'une application mobile}{Mobile application development}
+      \item \tr{Administration d'ADE en production (emplois du temps, $\sim$6\,500 étudiants)}%
+                {Administration of ADE, the timetabling application used by $\sim$6,500 students (production)}
+      \item \tr{Développement de l'appli mobile de l'INSA (ESUP-Multi : Node.js, connecteurs PHP, Docker)}%
+                {Development of INSA's mobile application, based on ESUP-Multi: Node.js, PHP connectors, Docker}
     \end{itemize}}
 
   \ifvariant{full}{\ExpIntermarche}{}
 
-  \cvexp{2024/08}{2025/10}
-    {\tr{Développeur freelance (Web, mobile)}{Freelance developer (Web, mobile)}}
-    {ruets}{Grenoble}
-    {\begin{itemize}
-      \item \tr{Développement et déploiement d'applications}{Development and deployment of applications}
-    \end{itemize}}
+  % \cvexp{2024/08}{2025/10}
+  %   {\tr{Développeur freelance (Web, mobile)}{Freelance Developer (Web, mobile)}}
+  %   {ruets}{Grenoble}
+  %   {\begin{itemize}
+  %     \item \tr{Développement et déploiement d'applications}{Development and deployment of applications}
+  %   \end{itemize}}
 
   \cvexp{2023/08}{2024/08}
-    {\tr{Alternant en développement informatique}{Apprenticeship in IT development}}
+    {\tr{Apprenti développeur informatique}{Software Development Apprentice}}
     {Thales}{Moirans}
     {\begin{itemize}
-      \item C++, Qt, Oracle \tr{(maintenance d'une application complète)}{(maintenance of a complete application)}
-      \item Python, Tkinter \tr{(création d'interfaces graphiques et de scripts)}{(creation of graphical interfaces and scripts)}
+      \item \tr{Maintenance d'une application C++/Qt sur base Oracle}%
+                {Maintained a full C++/Qt application backed by an Oracle database}
+      \item \tr{Création d'interfaces graphiques Python/Tkinter et de scripts}%
+                {Built Python/Tkinter GUIs and scripts}
     \end{itemize}}
 
   \cvexp{2023/04}{2023/07}
-    {\tr{Stagiaire en développement informatique}{Internship in IT development}}
+    {\tr{Stagiaire en développement informatique}{Software Development Intern}}
     {GipsaLAB}{Grenoble}
     {\begin{itemize}
-      \item Matlab \& PsychToolBox3
+      \item \tr{Programme Matlab \& PsychToolBox-3 pour une expérience de recherche sur le lien entre perte de la perception intrasaccadique et maladie de Parkinson}%
+                {Matlab \& PsychToolBox-3 program for a research experiment on the link between loss of intrasaccadic perception and Parkinson's disease}
+      \item \tr{Affichage des stimuli, synchronisation avec l'oculomètre, enregistrement des réponses}%
+                {Stimulus display, eye-tracker synchronisation and response recording}
     \end{itemize}}
 
   \ifvariant{full}{\ExpCarrefour}{}%
@@ -97,7 +104,11 @@
 \newcommand\Projects{%
   \cvexp*{2024}{}{Homelab}{}{}
     {\begin{itemize}
-      \item \tr{Virtualisation Proxmox (conteneurs LXC), Docker Compose}{Proxmox virtualisation (LXC containers), Docker Compose}
-      \item \tr{Services auto-hébergés, réseau et sécurité}{Self-hosted services, networking and security}
+      \item \tr{Proxmox (conteneurs LXC) et Docker Compose : services auto-hébergés pour 2--3 utilisateurs}%
+                {Proxmox (LXC containers) and Docker Compose: self-hosted services for 2--3 users}
+      \item \tr{Reverse proxy Caddy, SSO avec Authentik, automatisation avec Ansible}%
+                {Caddy reverse proxy, SSO with Authentik, automation with Ansible}
+      \item \tr{Sauvegardes Proxmox Backup Server avec copie hors site S3 (Backblaze B2) ; supervision Beszel, PatchMon, Uptime Kuma}%
+                {Proxmox Backup Server backups with off-site S3 copy (Backblaze B2); monitoring with Beszel, PatchMon, Uptime Kuma}
     \end{itemize}}%
 }
