@@ -155,19 +155,27 @@
 % ---------------------------------------------------------------------
 %  Icons (Font Awesome 5)
 % ---------------------------------------------------------------------
+% These fonts have no space glyph: fontspec probes it when it loads them
+% (here, then again for the language variant at first use), which logs
+% "Missing character: There is no (U+0020)". Harmless, so the check is
+% muted while loading them and inside \cv@fa.
+\edef\cv@lostchars{\the\tracinglostchars}
+\tracinglostchars=0
 \newfontfamily\FAsolid{fa-solid-900.ttf}[Path=\cv@fonts]
 \newfontfamily\FAregular{fa-regular-400.ttf}[Path=\cv@fonts]
 \newfontfamily\FAbrands{fa-brands-400.ttf}[Path=\cv@fonts]
+\tracinglostchars=\cv@lostchars\relax
+\newcommand\cv@fa[2]{{\tracinglostchars=0 #1\symbol{#2}}}
 % contact details
-\newcommand\icMail{{\FAregular\symbol{"F0E0}}}
-\newcommand\icPhone{{\FAsolid\symbol{"F3CD}}}
-\newcommand\icPhoneSq{{\FAsolid\symbol{"F098}}}
-\newcommand\icHome{{\FAsolid\symbol{"F015}}}
-\newcommand\icLicence{{\FAregular\symbol{"F2C2}}}
-\newcommand\icWeb{{\FAsolid\symbol{"F0C1}}}
+\newcommand\icMail{\cv@fa\FAregular{"F0E0}}
+\newcommand\icPhone{\cv@fa\FAsolid{"F3CD}}
+\newcommand\icPhoneSq{\cv@fa\FAsolid{"F098}}
+\newcommand\icHome{\cv@fa\FAsolid{"F015}}
+\newcommand\icLicence{\cv@fa\FAregular{"F2C2}}
+\newcommand\icWeb{\cv@fa\FAsolid{"F0C1}}
 % social networks
-\newcommand\icGithub{{\FAbrands\symbol{"F09B}}}
-\newcommand\icLinkedin{{\FAbrands\symbol{"F08C}}}
+\newcommand\icGithub{\cv@fa\FAbrands{"F09B}}
+\newcommand\icLinkedin{\cv@fa\FAbrands{"F08C}}
 
 % Compact bullet lists
 \newcommand\cv@bullet{\textbullet}
