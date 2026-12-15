@@ -48,6 +48,8 @@ latexmk documents/cv/resume.tex              # one document -> build/resume.pdf
 make                                          # every document
 make letters                                  # one folder: cv or letters
 make clean                                    # removes temporary files
+make open DOC=documents/cv/resume.tex        # builds then opens the PDF
+make open DOC=documents/cv                    # every CV (no DOC: every PDF)
 ```
 
 ## Live reload
